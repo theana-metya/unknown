@@ -1,0 +1,37 @@
+<body>
+
+    <main class="page-content">
+        <!-- <h2 class="h2">Vous voulez commander {{products.name}}</h2> -->
+        <br><br>
+    <div class="back">
+          <img [src]="products.image_file || 'assets/default.jpg'" alt="{{ products.name }}" width="740" height="400" class="img">
+  
+    <div class="informations">
+      <br>
+             <p><strong>Nom :</strong> {{ products.name }}</p>
+        <p><strong>Prix:</strong>{{ products.price }} XAF</p>
+        <p><strong>Stock :</strong> {{ products.stock }}</p>
+        <!-- <div *ngFor="let panier  of paniers"> -->
+ <!-- <p>Pannier choisi: {{panier.nom}}</p> -->
+ <!-- <p [(ngModel)]="paniernom">Pannier choisi: {{panier.id}}</p> -->
+
+        <!-- </div> -->
+
+        <p><strong>Description :</strong> {{ products.description }}</p>
+        
+        <label for="qte">Quantité :</label>
+       <input type="number" [(ngModel)]="qte" min="1">
+<p><strong>Total :</strong> {{ montant }} XAF</p>
+         <!-- <label for="text">Panier:</label>{{panier.nom}} -->
+         <!-- <select name="" id="" *ngFor="let panier of paniers" class="btn-primary" value="panier.id" [(ngModel)]="paniernom">Panier
+  <option value="">Ajouter au panier</option>
+  <option value="">{{panier.nom}}</option>
+</select> -->
+<br><br><br>
+   <button class="btn">Annuler</button> <br>
+         <button class="btn" (click)="enregistrer()">Valider mon panier</button>
+    </div>
+        <br>
+    </div>
+  </main>
+</body>
