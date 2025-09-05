@@ -1,0 +1,17 @@
+class Panier(models.Model):
+    nom = models.CharField(max_length=255)
+    date_creation = models.DateTimeField(default=timezone.now)
+
+    def __str__(self):
+        return self.nom
+
+
+class PanierItem(models.Model):
+    panier = models.ForeignKey(Panier, on_delete=models.CASCADE)
+    produit = models.ForeignKey(Product, on_delete=models.CASCADE)
+    quantite = models.PositiveIntegerField(default=1)
+    nom = models.TextField(blank=True)
+    prix = models.IntegerField()
+
+    def __str__(self):
+        return f"PanierItem {self.produit.name}-{self.panier.nom}(x{self.quantite})"
