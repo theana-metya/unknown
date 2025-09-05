@@ -1,0 +1,36 @@
+
+   enregistrer() {
+    const formData = new FormData();
+    formData.append('produit', this.products.id);
+    formData.append('nom', this.products.name);
+    formData.append('quantite', this.qte.toString());
+    formData.append('prix', this.products.price.toString());
+  formData.append('panier', '1'); // ← obligatoire
+
+    // formData.append('panier', this.panier.id);
+    // formData.append('panier', this.panier.nom);
+
+    formData.append('montant_unitaire', this.products.price.toString());
+
+  
+    this.itemService.createItems(formData).subscribe({
+      next: (res) => {
+         this.http.post(`http://127.0.0.1:8000/api/panieritems/`, {})
+        alert('✅ Panier envoyé avec succès à Django !');
+        this.router.navigate(['/panier']); // redirection après succès
+      },
+      error: (err) => {
+        console.error(err);
+        alert('❌ Erreur lors de l’envoi du panier.');
+      }
+    });
+  }
+
+  loadProducts(): void {
+    this.itemService.getItems().subscribe({
+      next: (data) => this.products = data,
+      error: (err) => console.error('Erreur chargement produits', err)
+    });
+  }
+
+}
